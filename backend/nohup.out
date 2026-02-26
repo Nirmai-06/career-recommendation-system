@@ -1,0 +1,12 @@
+INFO:     Will watch for changes in these directories: ['C:\\career-recom\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [14264] using StatReload
+INFO:     Started server process [24512]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+C:\career-recom\backend\venv\Lib\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but RandomForestClassifier was fitted with feature names
+  warnings.warn(
+INFO:     127.0.0.1:55943 - "POST /predict HTTP/1.1" 200 OK
+C:\career-recom\backend\venv\Lib\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but RandomForestClassifier was fitted with feature names
+  warnings.warn(
+INFO:     127.0.0.1:52652 - "POST /predict HTTP/1.1" 200 OK
