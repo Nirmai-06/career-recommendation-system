@@ -1,12 +1,15 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 
-const TOTAL_STEPS = 9;
+const TOTAL_STEPS = 11;
 
 function Assessment({ onFinish }) {
   const [step, setStep] = useState(1);
+  const [error, setError] = useState("");
 
   const [answers, setAnswers] = useState({
+    workStyle: "",
+    priority: "",
     scenario: "",
     interests: [],
     workSpeed: 50,
@@ -28,14 +31,54 @@ function Assessment({ onFinish }) {
           : [...prev.interests, interest],
       };
     });
+    setError("");
+  };
+
+  const validate = () => {
+    if (step === 1 && !answers.workStyle) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 2 && !answers.priority) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 3 && !answers.scenario) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 4 && answers.interests.length === 0) {
+      setError("Please select at least one interest before continuing.");
+      return false;
+    }
+    if (step === 6 && !answers.environment) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 7 && !answers.groupRole) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 8 && !answers.problemType) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    if (step === 9 && !answers.idealJob) {
+      setError("Please select an option before continuing.");
+      return false;
+    }
+    return true;
   };
 
   const nextStep = () => {
+    if (!validate()) return;
+    setError("");
     if (step < TOTAL_STEPS) setStep(step + 1);
     else onFinish(answers);
   };
 
   const prevStep = () => {
+    setError("");
     if (step > 1) setStep(step - 1);
   };
 
@@ -66,8 +109,56 @@ function Assessment({ onFinish }) {
             </p>
           </div>
 
-          {/* STEP 1 — Scenario */}
+          {/* STEP 1 — Work Style */}
           {step === 1 && (
+            <>
+              <h2 className="text-2xl font-semibold mb-6">
+                What is your preferred work style?
+              </h2>
+              <div className="grid gap-3">
+                {["Remote", "Hybrid", "Office"].map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => {
+                      setAnswers({ ...answers, workStyle: option });
+                      setError("");
+                    }}
+                    className={optionClass(answers.workStyle === option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {/* STEP 2 — Priority */}
+          {step === 2 && (
+            <>
+              <h2 className="text-2xl font-semibold mb-6">
+                What matters most to you in a career?
+              </h2>
+              <div className="grid gap-3">
+                {["High Salary", "Creativity", "Stability", "Leadership", "Impact"].map(
+                  (option) => (
+                    <button
+                      key={option}
+                      onClick={() => {
+                        setAnswers({ ...answers, priority: option });
+                        setError("");
+                      }}
+                      className={optionClass(answers.priority === option)}
+                    >
+                      {option}
+                    </button>
+                  )
+                )}
+              </div>
+            </>
+          )}
+
+          {/* STEP 3 — Scenario */}
+          {step === 3 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 You're given a complex problem.
@@ -82,7 +173,10 @@ function Assessment({ onFinish }) {
                 ].map((option) => (
                   <button
                     key={option}
-                    onClick={() => setAnswers({ ...answers, scenario: option })}
+                    onClick={() => {
+                      setAnswers({ ...answers, scenario: option });
+                      setError("");
+                    }}
                     className={optionClass(answers.scenario === option)}
                   >
                     {option}
@@ -92,8 +186,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 2 — Interests */}
-          {step === 2 && (
+          {/* STEP 4 — Interests */}
+          {step === 4 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 Select areas that genuinely interest you
@@ -125,8 +219,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 3 — Work speed slider */}
-          {step === 3 && (
+          {/* STEP 5 — Work speed slider */}
+          {step === 5 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 What environment suits you more?
@@ -147,8 +241,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 4 — Environment */}
-          {step === 4 && (
+          {/* STEP 6 — Environment */}
+          {step === 6 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 Which environment suits you best?
@@ -162,7 +256,10 @@ function Assessment({ onFinish }) {
                 ].map((option) => (
                   <button
                     key={option}
-                    onClick={() => setAnswers({ ...answers, environment: option })}
+                    onClick={() => {
+                      setAnswers({ ...answers, environment: option });
+                      setError("");
+                    }}
                     className={optionClass(answers.environment === option)}
                   >
                     {option}
@@ -172,8 +269,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 5 — Group role */}
-          {step === 5 && (
+          {/* STEP 7 — Group role */}
+          {step === 7 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 In a group project, you usually…
@@ -187,7 +284,10 @@ function Assessment({ onFinish }) {
                 ].map((option) => (
                   <button
                     key={option}
-                    onClick={() => setAnswers({ ...answers, groupRole: option })}
+                    onClick={() => {
+                      setAnswers({ ...answers, groupRole: option });
+                      setError("");
+                    }}
                     className={optionClass(answers.groupRole === option)}
                   >
                     {option}
@@ -197,8 +297,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 6 — Problem type */}
-          {step === 6 && (
+          {/* STEP 8 — Problem type */}
+          {step === 8 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 What kind of problems do you enjoy solving most?
@@ -212,7 +312,10 @@ function Assessment({ onFinish }) {
                 ].map((option) => (
                   <button
                     key={option}
-                    onClick={() => setAnswers({ ...answers, problemType: option })}
+                    onClick={() => {
+                      setAnswers({ ...answers, problemType: option });
+                      setError("");
+                    }}
                     className={optionClass(answers.problemType === option)}
                   >
                     {option}
@@ -222,8 +325,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 7 — Ideal job */}
-          {step === 7 && (
+          {/* STEP 9 — Ideal job */}
+          {step === 9 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 Your ideal job would involve…
@@ -237,7 +340,10 @@ function Assessment({ onFinish }) {
                 ].map((option) => (
                   <button
                     key={option}
-                    onClick={() => setAnswers({ ...answers, idealJob: option })}
+                    onClick={() => {
+                      setAnswers({ ...answers, idealJob: option });
+                      setError("");
+                    }}
                     className={optionClass(answers.idealJob === option)}
                   >
                     {option}
@@ -247,8 +353,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 8 — Experimentation slider */}
-          {step === 8 && (
+          {/* STEP 10 — Experimentation slider */}
+          {step === 10 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 "I enjoy experimenting and trying new approaches even if they might fail."
@@ -272,8 +378,8 @@ function Assessment({ onFinish }) {
             </>
           )}
 
-          {/* STEP 9 — Independence slider */}
-          {step === 9 && (
+          {/* STEP 11 — Independence slider */}
+          {step === 11 && (
             <>
               <h2 className="text-2xl font-semibold mb-6">
                 "I prefer working independently rather than depending on a team."
@@ -295,6 +401,11 @@ function Assessment({ onFinish }) {
                 {answers.independenceScore} / 10
               </p>
             </>
+          )}
+
+          {/* Error message */}
+          {error && (
+            <p className="text-red-500 text-sm mt-4">{error}</p>
           )}
 
           {/* Navigation */}

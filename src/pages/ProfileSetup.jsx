@@ -4,14 +4,50 @@ import Navbar from "../components/Navbar";
 function ProfileSetup({ onNext }) {
   const [profile, setProfile] = useState({
     name: "",
+    email: "",
+    age: "",
     education: "",
     field: "",
-    workStyle: "",
-    priority: "",
   });
+
+  const [error, setError] = useState("");
 
   const handleChange = (key, value) => {
     setProfile({ ...profile, [key]: value });
+    setError("");
+  };
+
+  const handleContinue = () => {
+    if (!profile.name.trim()) {
+      setError("Please enter your full name.");
+      return;
+    }
+    if (!profile.email.trim()) {
+      setError("Please enter your email address.");
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(profile.email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (!profile.age) {
+      setError("Please enter your age.");
+      return;
+    }
+    if (profile.age < 10 || profile.age > 100) {
+      setError("Please enter a valid age.");
+      return;
+    }
+    if (!profile.education) {
+      setError("Please select your education level.");
+      return;
+    }
+    if (!profile.field.trim()) {
+      setError("Please enter your field of study or interest.");
+      return;
+    }
+    onNext(profile);
   };
 
   return (
@@ -29,23 +65,54 @@ function ProfileSetup({ onNext }) {
             This helps Pathwise personalize your career recommendations.
           </p>
 
-          {/* Name */}
+          {/* Full Name */}
           <div className="mb-6">
             <label className="block text-sm font-medium text-neutral-700 mb-2">
-              Full Name
+              Full Name <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
               className="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               value={profile.name}
               onChange={(e) => handleChange("name", e.target.value)}
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          {/* Email */}
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
+              Email Address <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="email"
+              className="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              value={profile.email}
+              onChange={(e) => handleChange("email", e.target.value)}
+              placeholder="Enter your email address"
+            />
+          </div>
+
+          {/* Age */}
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
+              Age <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              className="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              value={profile.age}
+              onChange={(e) => handleChange("age", e.target.value)}
+              placeholder="Enter your age"
+              min="10"
+              max="100"
             />
           </div>
 
           {/* Education */}
           <div className="mb-6">
             <label className="block text-sm font-medium text-neutral-700 mb-2">
-              Education Level
+              Education Level <span className="text-red-500">*</span>
             </label>
             <select
               className="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -61,68 +128,26 @@ function ProfileSetup({ onNext }) {
           </div>
 
           {/* Field */}
-          <div className="mb-6">
+          <div className="mb-8">
             <label className="block text-sm font-medium text-neutral-700 mb-2">
-              Field of Study / Interest
+              Field of Study / Interest <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
               className="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               value={profile.field}
               onChange={(e) => handleChange("field", e.target.value)}
+              placeholder="e.g. Computer Science, Arts, Business"
             />
           </div>
 
-          {/* Work Preference */}
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-neutral-700 mb-3">
-              Preferred Work Style
-            </label>
-
-            <div className="flex gap-4">
-              {["Remote", "Hybrid", "Office"].map((style) => (
-                <button
-                  key={style}
-                  onClick={() => handleChange("workStyle", style)}
-                  className={`px-4 py-2 rounded-full border ${
-                    profile.workStyle === style
-                      ? "bg-indigo-600 text-white border-indigo-600"
-                      : "border-neutral-300 text-neutral-700"
-                  } transition`}
-                >
-                  {style}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Priority */}
-          <div className="mb-8">
-            <label className="block text-sm font-medium text-neutral-700 mb-3">
-              What matters most to you?
-            </label>
-
-            <div className="flex flex-wrap gap-3">
-              {["High Salary", "Creativity", "Stability", "Leadership", "Impact"].map(
-                (item) => (
-                  <button
-                    key={item}
-                    onClick={() => handleChange("priority", item)}
-                    className={`px-4 py-2 rounded-full border ${
-                      profile.priority === item
-                        ? "bg-indigo-600 text-white border-indigo-600"
-                        : "border-neutral-300 text-neutral-700"
-                    } transition`}
-                  >
-                    {item}
-                  </button>
-                )
-              )}
-            </div>
-          </div>
+          {/* Error message */}
+          {error && (
+            <p className="text-red-500 text-sm mb-4">{error}</p>
+          )}
 
           <button
-            onClick={() => onNext(profile)}
+            onClick={handleContinue}
             className="w-full py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
           >
             Continue to Assessment →
